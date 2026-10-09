@@ -45,7 +45,7 @@ export function SmartWhatsApp() {
         return () => clearTimeout(timer)
     }, [isOpen, hasInteracted])
 
-    const whatsappNumber = "56944538170"
+    const whatsappNumber = "56995422781"
 
     const openWhatsApp = (msg: string) => {
         // Push event to GTM

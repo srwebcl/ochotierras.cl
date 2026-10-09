@@ -16,7 +16,7 @@ export async function Footer() {
     // Si la API no responde, se cae a los valores que había hardcodeados antes.
     const schedule = (isEnglish ? settings?.scheduleEn : settings?.schedule) || tContact('schedule_val')
     const location = (isEnglish ? settings?.locationEn : settings?.location) || tContact('location_val')
-    const phoneWhatsapp = settings?.phoneWhatsapp || '56944538170'
+    const phoneWhatsapp = settings?.phoneWhatsapp || '56995422781'
     const whatsappOnly = settings?.whatsappOnly || '56532626211'
     const email = settings?.email || 'contacto@ochotierras.cl'
     const salesContacts = settings?.salesContacts?.length

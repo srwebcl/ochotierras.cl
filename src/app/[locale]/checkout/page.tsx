@@ -143,7 +143,7 @@ export default function CheckoutPage() {
         }
 
         const encodedMessage = encodeURIComponent(message)
-        window.open(`https://wa.me/56944538170?text=${encodedMessage}`, '_blank')
+        window.open(`https://wa.me/56995422781?text=${encodedMessage}`, '_blank')
     }
 
     if (items.length === 0) {

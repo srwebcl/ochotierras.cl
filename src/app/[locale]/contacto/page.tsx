@@ -31,7 +31,7 @@ export default async function Contacto() {
     // (los mismos que usa el footer, para que ambos coincidan siempre).
     const schedule = (isEnglish ? settings?.scheduleEn : settings?.schedule) || tContact('schedule_val')
     const location = (isEnglish ? settings?.locationEn : settings?.location) || tContact('location_val')
-    const phoneWhatsappDigits = onlyDigits(settings?.phoneWhatsapp) || '56944538170'
+    const phoneWhatsappDigits = onlyDigits(settings?.phoneWhatsapp) || '56995422781'
     const whatsappOnlyDigits = onlyDigits(settings?.whatsappOnly) || '56532626211'
     const email = settings?.email || 'contacto@ochotierras.cl'
 
