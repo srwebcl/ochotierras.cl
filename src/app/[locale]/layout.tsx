@@ -62,6 +62,7 @@ import { AgeVerification } from "@/components/AgeVerification";
 
 import { CartProvider } from "@/context/CartContext";
 import { CartSidebar } from "@/components/CartSidebar";
+import { MetaPixelPageView } from "@/components/MetaPixelPageView";
 import Script from "next/script";
 
 export default async function LocaleLayout({
@@ -111,6 +112,20 @@ export default async function LocaleLayout({
             })(window,document,'script','dataLayer','GTM-P98QWP9G');
           `}
         </Script>
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '1673859394075690');
+            fbq('track', 'PageView');
+          `}
+        </Script>
       </head>
       <body
         className={`${inter.variable} ${playfair.variable} antialiased bg-brand-dark text-white`}
@@ -124,6 +139,16 @@ export default async function LocaleLayout({
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=1673859394075690&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
+        <MetaPixelPageView />
         <NextIntlClientProvider messages={messages}>
           <CartProvider>
             <Navbar />
