@@ -53,11 +53,11 @@ const nextConfig: NextConfig = {
     // y sumar el dominio correspondiente aquí.
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.ochotierras.cl https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.analytics.google.com",
+      "connect-src 'self' https://api.ochotierras.cl https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.analytics.google.com https://www.facebook.com",
       "frame-src 'self' https://www.googletagmanager.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
