@@ -196,28 +196,10 @@
     "Bodega": {
         "badge": "Nature & Architecture",
         "title": "Winery &",
-        "title_highlight": "Vineyards",
-        "subtitle": "Designed to respect the fruit and the environment.",
-        "terroir": {
-            "location_title": "Vineyards",
-            "location_desc": "Our vineyards are planted 30 km from the coast, in front of the village of Limarí. Consisting of Syrah, Cabernet Sauvignon, Carmenère, Sauvignon Blanc, and Chardonnay varieties.",
-            "sea_dist_label": "Dist. to Sea",
-            "surface_label": "Total Surface",
-            "soils_title": "Management & Soils",
-            "soils_desc": "The training system of the vineyards is a simple trellis, on sandy loam soil in the bed of the Limarí River. The plantations are irrigated by a drip system, and the management of the vineyards is focused on obtaining quality grapes, reaching yields of 6,000 to 8,000 kg/ha.",
-            "varieties_title": "Varieties",
-            "quote": "\"Wine quality is born in the vineyard.\""
-        },
-        "cellar": {
-            "title": "The Winery",
-            "description": "The Viña OchoTierras winery was designed to produce quality wines. Built below ground level, it allows us to use gravity in part of the winemaking process, reducing the use of pumps and preserving the exceptional condition of the wines.",
-            "gravity_title": "Gravity",
-            "gravity_desc": "We use the force of gravity to move our wines, avoiding pumps that oxygenate or mistreat the wine.",
-            "temp_title": "Temperature",
-            "temp_desc": "Being underground, we maintain a stable and cool natural temperature, ideal for aging our wines.",
-            "efficiency_title": "Efficiency",
-            "efficiency_desc": "An efficient design that reduces energy consumption and minimizes our environmental impact."
-        }
+        "vinedos_title": "Vineyards",
+        "vinedos_text": "Our vineyards are planted 30 km from the coast, in front of the village of Limarí. Consisting of Syrah, Cabernet Sauvignon, Carmenère, Sauvignon Blanc, and Chardonnay varieties.\n\nThe training system of the vineyards is a simple trellis, on sandy loam soil in the bed of the Limarí River. The plantations are irrigated by a drip system, and the management of the vineyards is focused on obtaining quality grapes, reaching yields of 6,000 to 8,000 kg/ha.",
+        "bodega_title": "Winery",
+        "bodega_text": "The Viña OchoTierras winery was designed to produce quality wines. Built below ground level, it allows us to use gravity in part of the winemaking process, reducing the use of pumps and preserving the exceptional condition of the wines."
     },
     "Turismo": {
         "badge": "Experiences",
@@ -225,17 +207,51 @@
         "title_2": "Ochotierras",
         "description": "Immerse yourself in Limarí Valley. Tour our vineyards, learn about our gravitational process, and taste unforgettable wines.",
         "pta_button": "Request a Visit",
-        "tour": {
-            "title": "Tour & Tasting",
-            "description": "A complete experience designed for wine lovers. We start with a walk through our vineyards to understand the Limarí terroir, followed by a tour of our gravitational winery where you will learn the secrets of our production. We finish with a guided tasting of our Icon wines.",
-            "price_label": "Price per person",
-            "duration_label": "Duration",
-            "duration_val": "1 hour 30 min",
-            "includes_label": "Includes",
-            "include_1": "Vineyard and winery tour",
-            "include_2": "Tasting of 3 wines (Reserve and Grand Reserve Line)",
-            "include_3": "Cheese and nuts board",
-            "note": "* Minimum 2 people. Reservations 24 hours in advance."
+        "intro": {
+            "title": "Viña Ochotierras: Experience the Essence of the Limarí Valley",
+            "p1": "In the heart of the Limarí Valley lies Viña Ochotierras, a place where every glass of wine tells a story. Here, tradition, landscape, and passion come together to offer you an unforgettable wine tourism experience.",
+            "p2": "Visiting Ochotierras is more than touring a vineyard: it's immersing yourself in the flavors, aromas, and landscapes that connect you with the essence of Chile's Norte Chico."
+        },
+        "express": {
+            "title": "Express Visit",
+            "subtitle": "An Encounter with the Flavor of the Valley",
+            "description": "Perfect for those just passing through who want to get a taste of the soul of our wines. This short but charming visit includes a tour of the winery and the basic secrets of the winemaking process, while enjoying the natural surroundings of the Limarí.",
+            "includes_label": "Includes:",
+            "includes": [
+                "Guided tour of the winery.",
+                "Explanation of our winemaking process."
+            ],
+            "duration": "Approx. 15 minutes.",
+            "price": "Free",
+            "note": "Ideal for those who want a light experience, no reservation required, but full of charm."
+        },
+        "premium": {
+            "title": "Premium Visit",
+            "subtitle": "Immerse Yourself in the Art of Wine",
+            "description": "If you want to experience wine with all your senses, the Premium Visit is for you. Accompanied by our guides, you'll walk through every space where the magic happens: from the harvest to the barrels. You'll learn the history of Ochotierras, our winemaking process, and the dedication behind every bottle. The experience ends with a tasting of selected wines, paired with local products that reflect the best of the Limarí Valley.",
+            "includes_label": "Includes:",
+            "includes": [
+                "Complete guided tour of the winery and vineyards.",
+                "Historical and cultural account of Viña Ochotierras.",
+                "Detailed explanation of our winemaking process.",
+                "Tasting of 3 selected wines.",
+                "Local products board: goat cheese, nuts, and other delicacies from the Limarí."
+            ],
+            "duration": "Approx. 2 hours.",
+            "price": "$25,000 CLP",
+            "price_note": "Price per person",
+            "conditions_label": "To consider:",
+            "conditions": [
+                "Minimum 4 people.",
+                "Reservation 24 hours in advance.",
+                "Reservation is confirmed upon full payment."
+            ],
+            "note": "A sensory experience ideal for those who enjoy wine, nature, and artisanal authenticity."
+        },
+        "booking": {
+            "title": "Book Your Visit",
+            "description": "Let yourself be enveloped by the tranquility of the Limarí Valley and discover the art of winemaking in a unique setting.",
+            "button": "Request a Visit"
         }
     },
     "Contacto": {
@@ -243,10 +259,13 @@
         "subtitle": "We are here to answer your questions.",
         "info": {
             "title": "Information",
+            "schedule_title": "Business Hours",
+            "schedule_val": "Monday to Friday, 8:30 AM to 5:30 PM.",
             "location_title": "Location",
             "location_val": "Route D 505, km 11 from Ovalle.\nLimarí Valley, Chile.",
             "phone_title": "General Contact",
             "phone_val_1": "+56 99542 2781 (WhatsApp)",
+            "whatsapp_label": "WhatsApp",
             "phone_val_2": "+56 53 2 626211 (WhatsApp Only)",
             "sales_title": "National Sales / Export",
             "china_title": "China Sales",
@@ -269,8 +288,12 @@
         "loading": "Loading our collection...",
         "collection_subtitle": "Our Collection",
         "title_main": "OUR WINES",
+        "title_highlight": "Wines",
         "description": "Discover the unique expression of Limarí Valley in each of our lines.",
         "view_detail": "View Details",
+        "price_label": "Price",
+        "buy_button": "Buy",
+        "empty_message": "No wines available at this time.",
         "categories": {
             "reserva_especial": {
                 "description": "Our Special Reserve line brings together three wines of the Cabernet Sauvignon, Syrah and an assemblage (Cabernet Sauvignon / Syrah) varieties. This line of wines from Viña OchoTierras is unique and represents the essence of the Limarí Valley. Each wine is made with grapes coming from a single vineyard, which has been carefully studied to determine those sectors that will produce the grapes required to achieve the quality of our Special Reserve wines."

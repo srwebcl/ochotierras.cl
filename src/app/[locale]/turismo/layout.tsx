@@ -31,9 +31,9 @@ const trips = {
         },
         {
             name: "Visita Premium",
-            description: "Recorrido guiado completo por la bodega y los viñedos, relato histórico de Viña Ochotierras, degustación de 2 vinos seleccionados y tabla de productos locales. Mínimo 4 personas, con 24 horas de anticipación.",
+            description: "Recorrido guiado completo por la bodega y los viñedos, relato histórico de Viña Ochotierras, degustación de 3 vinos seleccionados y tabla de productos locales. Mínimo 4 personas, con 24 horas de anticipación.",
             duration: "PT2H",
-            price: "20000",
+            price: "25000",
         },
     ],
     en: [
