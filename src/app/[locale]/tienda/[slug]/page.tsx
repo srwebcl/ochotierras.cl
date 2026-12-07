@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, Check, Truck, ShieldCheck, Download, Droplet, Thermometer, Grape, MapPin, Calendar, Award } from "lucide-react"
 import { AddToCartButton } from "@/components/AddToCartButton"
+import { ShippingPromoBanner } from "@/components/ShippingPromoBanner"
 import { useParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
@@ -216,6 +217,10 @@ export default function ProductPage() {
                                     </div>
                                 )}
                             </div>
+                        </div>
+
+                        <div className="w-full md:w-auto md:max-w-md mb-8">
+                            <ShippingPromoBanner />
                         </div>
 
                         {product.technical_sheet && (

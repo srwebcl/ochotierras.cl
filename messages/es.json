@@ -93,6 +93,10 @@
             "box_of_6": "Caja 6 Botellas"
         }
     },
+    "ShippingPromo": {
+        "free_shipping": "Aproveche esta oportunidad, despacho a domicilio sin costo adicional",
+        "delivery_time": "Tiempo estimado de entrega: 3 a 5 días hábiles aprox."
+    },
     "Cart": {
         "title": "Tu Compra",
         "empty": "Tu carrito está vacío.",

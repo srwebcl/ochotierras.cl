@@ -93,6 +93,10 @@
             "box_of_6": "Box of 6 Bottles"
         }
     },
+    "ShippingPromo": {
+        "free_shipping": "Take advantage now — free doorstep delivery, no extra cost",
+        "delivery_time": "Estimated delivery time: 3 to 5 business days approx."
+    },
     "Cart": {
         "title": "Your Cart",
         "empty": "Your cart is empty.",

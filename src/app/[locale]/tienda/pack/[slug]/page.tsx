@@ -10,6 +10,7 @@ import { Section } from "@/components/ui/Section"
 import { ShoppingCart, Check, Info, ArrowLeft } from "lucide-react"
 import { motion } from "framer-motion"
 import { PackBottleGrid } from "@/components/PackBottleGrid"
+import { ShippingPromoBanner } from "@/components/ShippingPromoBanner"
 import { sanitizeTastingNotes } from "@/lib/sanitize"
 
 interface PackItem {
@@ -239,6 +240,8 @@ export default function PackPage({ params }: { params: Promise<{ slug: string, l
                                     ))}
                                 </ul>
                             </div>
+
+                            <ShippingPromoBanner />
 
                             {/* DESKTOP ACTION BAR */}
                             <div className="hidden md:flex flex-col md:flex-row items-center gap-6 pt-4 border-t border-gray-200">

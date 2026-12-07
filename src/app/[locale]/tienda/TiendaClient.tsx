@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/Section"
 import { useSearchParams } from "next/navigation"
 import { StoreProductGrid } from "@/components/StoreProductGrid"
 import { StoreHeroCarousel } from "@/components/StoreHeroCarousel"
+import { ShippingPromoBanner } from "@/components/ShippingPromoBanner"
 import { PackList } from "@/components/PackList"
 import { useState, useEffect } from "react"
 
@@ -48,6 +49,9 @@ export default function TiendaClient({ locale, products, packs, banners }: Tiend
 
     return (
         <div className="pt-20 bg-gray-50 min-h-screen">
+            {/* Free Shipping / Delivery Time Announcement */}
+            <ShippingPromoBanner variant="bar" />
+
             {/* Mobile-First Hero Carousel */}
             <StoreHeroCarousel banners={banners} />
 
