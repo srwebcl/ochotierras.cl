@@ -99,6 +99,9 @@
         "free_shipping_badge": "Doorstep delivery at no extra cost",
         "delivery_time_badge": "Delivered in 3 to 5 business days"
     },
+    "RelatedProducts": {
+        "title": "Recommended Products"
+    },
     "Cart": {
         "title": "Your Cart",
         "empty": "Your cart is empty.",

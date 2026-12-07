@@ -6,6 +6,7 @@ import Link from "next/link"
 import { ArrowLeft, Check, Truck, ShieldCheck, Clock, Download, Droplet, Thermometer, Grape, MapPin, Calendar, Award } from "lucide-react"
 import { AddToCartButton } from "@/components/AddToCartButton"
 import { ShippingPromoBanner } from "@/components/ShippingPromoBanner"
+import { RelatedProducts } from "@/components/RelatedProducts"
 import { useParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
@@ -134,13 +135,13 @@ export default function ProductPage() {
                 />
 
                 {/* Breadcrumb - franja propia, no compite con el título ni empuja el contenido */}
-                <div className="container mx-auto px-4 relative z-10 pt-6 pb-2">
+                <div className="container mx-auto px-4 relative z-10 pt-4 pb-1">
                     <Link href="/tienda" className="inline-flex items-center gap-1.5 text-brand-gold/70 hover:text-brand-gold transition-colors text-xs uppercase tracking-widest font-bold">
                         <ArrowLeft size={13} /> {t('back_shop')}
                     </Link>
                 </div>
 
-                <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center pb-12 lg:pb-16 lg:min-h-[72vh]">
+                <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center pb-8 lg:pb-10 lg:min-h-[60vh]">
 
                     {/* Visual Section (Image/Gallery) */}
                     <div className="flex flex-col items-center">
@@ -148,7 +149,7 @@ export default function ProductPage() {
                             initial={{ opacity: 0, y: 50 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8 }}
-                            className="relative h-[440px] md:h-[640px] w-full max-w-[280px] md:max-w-[380px] mt-4 md:mt-0"
+                            className="relative h-[400px] md:h-[560px] w-full max-w-[260px] md:max-w-[340px] mt-4 md:mt-0"
                         >
                             <Image
                                 src={activeImage || product.image || '/images/bottles/placeholder.webp'}
@@ -195,15 +196,15 @@ export default function ProductPage() {
                         transition={{ duration: 0.8, delay: 0.2 }}
                         className="text-white flex flex-col items-center md:items-start text-center md:text-left"
                     >
-                        <span className="block text-brand-gold/80 text-lg font-serif italic mb-2">{localizedSubtitle}</span>
-                        <h1 className="text-4xl md:text-7xl font-serif font-bold leading-tight mb-4">{localizedName}</h1>
+                        <span className="block text-brand-gold/80 text-base md:text-lg font-serif italic mb-1">{localizedSubtitle}</span>
+                        <h1 className="text-3xl md:text-6xl font-serif font-bold leading-tight mb-3">{localizedName}</h1>
 
-                        <div className="prose prose-lg prose-invert text-gray-300 mb-6 max-w-xl font-light mx-auto md:mx-0">
+                        <div className="prose prose-base md:prose-lg prose-invert text-gray-300 mb-4 max-w-xl font-light mx-auto md:mx-0">
                             <p>{localizedDescription}</p>
                         </div>
 
                         {/* Precio + Carrito integrados en una sola tarjeta */}
-                        <div className="w-full md:w-auto md:max-w-md mb-6">
+                        <div className="w-full md:w-auto md:max-w-md mb-4">
                             {product.stock === 0 ? (
                                 <div className="bg-white text-brand-dark rounded-xl shadow-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                                     <div className="text-center md:text-left">
@@ -215,8 +216,8 @@ export default function ProductPage() {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="bg-white text-brand-dark rounded-xl shadow-2xl p-6">
-                                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                                <div className="bg-white text-brand-dark rounded-xl shadow-2xl p-5">
+                                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                                         <div className="text-center md:text-left">
                                             <span className="block text-xs uppercase text-gray-400 mb-1">{t('price_label')}</span>
                                             <span className="text-3xl md:text-4xl font-bold text-brand-dark">${product.price.toLocaleString('es-CL')}</span>
@@ -225,7 +226,7 @@ export default function ProductPage() {
                                             <AddToCartButton product={product} />
                                         </div>
                                     </div>
-                                    <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1.5 mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
+                                    <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1.5 mt-3 pt-3 border-t border-gray-100 text-xs text-gray-500">
                                         <span className="flex items-center gap-1.5 font-semibold text-brand-dark">
                                             <Truck size={14} className="text-brand-gold flex-shrink-0" /> {tShipping('free_shipping_badge')}
                                         </span>
@@ -365,6 +366,8 @@ export default function ProductPage() {
                     </div>
                 </div>
             </div>
+
+            <RelatedProducts excludeSlug={product.slug} />
 
         </div >
     )

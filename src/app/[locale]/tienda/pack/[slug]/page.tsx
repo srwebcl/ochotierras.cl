@@ -11,6 +11,7 @@ import { ShoppingCart, Check, Info, ArrowLeft, Truck, Clock } from "lucide-react
 import { motion } from "framer-motion"
 import { PackBottleGrid } from "@/components/PackBottleGrid"
 import { ShippingPromoBanner } from "@/components/ShippingPromoBanner"
+import { RelatedProducts } from "@/components/RelatedProducts"
 import { sanitizeTastingNotes } from "@/lib/sanitize"
 
 interface PackItem {
@@ -312,6 +313,9 @@ export default function PackPage({ params }: { params: Promise<{ slug: string, l
                 </div>
                 {/* Added padding bottom for mobile sticky bar */}
             </Section>
+
+            <RelatedProducts />
+
             <div className="h-24 md:hidden" />
         </div>
     )
