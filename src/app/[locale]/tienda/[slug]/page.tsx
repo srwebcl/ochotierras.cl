@@ -123,14 +123,21 @@ export default function ProductPage() {
     return (
         <div className="bg-white min-h-screen">
             {/* Hero & Main Info */}
-            <div className="relative bg-brand-dark min-h-[90vh] flex items-center pt-24 pb-20 overflow-hidden">
+            <div className="relative bg-brand-dark overflow-hidden">
                 {/* Dynamic Background */}
                 <div
                     className="absolute inset-0 opacity-40 mix-blend-screen pointer-events-none transition-all duration-1000"
                     style={{ background: product.bgGradient || 'radial-gradient(circle at center, #2a2a2a 0%, transparent 70%)' }}
                 />
 
-                <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                {/* Breadcrumb - franja propia, no compite con el título ni empuja el contenido */}
+                <div className="container mx-auto px-4 relative z-10 pt-24 pb-2">
+                    <Link href="/tienda" className="inline-flex items-center gap-1.5 text-brand-gold/70 hover:text-brand-gold transition-colors text-xs uppercase tracking-widest font-bold">
+                        <ArrowLeft size={13} /> {t('back_shop')}
+                    </Link>
+                </div>
+
+                <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center pb-12 lg:pb-16 lg:min-h-[72vh]">
 
                     {/* Visual Section (Image/Gallery) */}
                     <div className="flex flex-col items-center">
@@ -138,7 +145,7 @@ export default function ProductPage() {
                             initial={{ opacity: 0, y: 50 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8 }}
-                            className="relative h-[400px] md:h-[700px] w-full max-w-[300px] md:max-w-[400px] mt-8 md:mt-0"
+                            className="relative h-[440px] md:h-[640px] w-full max-w-[280px] md:max-w-[380px] mt-4 md:mt-0"
                         >
                             <Image
                                 src={activeImage || product.image || '/images/bottles/placeholder.webp'}
@@ -185,41 +192,45 @@ export default function ProductPage() {
                         transition={{ duration: 0.8, delay: 0.2 }}
                         className="text-white flex flex-col items-center md:items-start text-center md:text-left"
                     >
-                        <Link href="/tienda" className="inline-flex items-center gap-2 text-brand-gold mb-6 hover:underline text-sm uppercase tracking-widest font-bold">
-                            <ArrowLeft size={16} /> {t('back_shop')}
-                        </Link>
-
                         <span className="block text-brand-gold/80 text-lg font-serif italic mb-2">{localizedSubtitle}</span>
-                        <h1 className="text-4xl md:text-7xl font-serif font-bold leading-tight mb-6">{localizedName}</h1>
+                        <h1 className="text-4xl md:text-7xl font-serif font-bold leading-tight mb-4">{localizedName}</h1>
 
-                        <div className="prose prose-lg prose-invert text-gray-300 mb-8 max-w-xl font-light mx-auto md:mx-0">
+                        <div className="prose prose-lg prose-invert text-gray-300 mb-6 max-w-xl font-light mx-auto md:mx-0">
                             <p>{localizedDescription}</p>
                         </div>
 
-                        <div className="flex flex-col gap-6 items-center md:items-start border-t border-white/10 pt-8 mb-8 w-full md:w-auto">
-                            <div className="text-center md:text-left">
-                                <span className="block text-xs uppercase text-gray-400 mb-1">{t('price_label')}</span>
-                                <span className="text-4xl font-bold text-white">${product.price.toLocaleString('es-CL')}</span>
-                            </div>
-
-                            <div className="flex-1 w-full md:w-auto">
-                                {product.stock === 0 ? (
-                                    <div className="bg-white/10 backdrop-blur text-white px-6 py-4 text-center rounded-lg font-bold uppercase tracking-widest">
+                        {/* Precio + Carrito integrados en una sola tarjeta */}
+                        <div className="w-full md:w-auto md:max-w-md mb-6">
+                            {product.stock === 0 ? (
+                                <div className="bg-white text-brand-dark rounded-xl shadow-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                                    <div className="text-center md:text-left">
+                                        <span className="block text-xs uppercase text-gray-400 mb-1">{t('price_label')}</span>
+                                        <span className="text-3xl md:text-4xl font-bold text-brand-dark">${product.price.toLocaleString('es-CL')}</span>
+                                    </div>
+                                    <div className="bg-gray-100 text-gray-500 px-6 py-4 text-center rounded-lg font-bold uppercase tracking-widest text-sm">
                                         {t('out_of_stock')}
                                     </div>
-                                ) : (
-                                    <div className="bg-white text-brand-dark p-6 rounded-xl shadow-2xl max-w-md">
-                                        <AddToCartButton product={product} />
-                                        <div className="flex items-center justify-center gap-2 bg-brand-gold/15 text-brand-dark text-xs font-bold rounded-lg py-2 px-3 mt-4">
-                                            <Truck size={14} className="text-brand-gold flex-shrink-0" /> {tShipping('free_shipping_badge')}
+                                </div>
+                            ) : (
+                                <div className="bg-white text-brand-dark rounded-xl shadow-2xl p-6">
+                                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                                        <div className="text-center md:text-left">
+                                            <span className="block text-xs uppercase text-gray-400 mb-1">{t('price_label')}</span>
+                                            <span className="text-3xl md:text-4xl font-bold text-brand-dark">${product.price.toLocaleString('es-CL')}</span>
                                         </div>
-                                        <div className="flex items-center gap-4 mt-3 text-xs text-gray-500 justify-center">
-                                            <span className="flex items-center gap-1"><Clock size={14} /> {tShipping('delivery_time_badge')}</span>
-                                            <span className="flex items-center gap-1"><ShieldCheck size={14} /> {t('secure_buy')}</span>
+                                        <div className="w-full md:w-auto md:min-w-[200px]">
+                                            <AddToCartButton product={product} />
                                         </div>
                                     </div>
-                                )}
-                            </div>
+                                    <div className="flex items-center justify-center gap-2 bg-brand-gold/15 text-brand-dark text-xs font-bold rounded-lg py-2 px-3 mt-4">
+                                        <Truck size={14} className="text-brand-gold flex-shrink-0" /> {tShipping('free_shipping_badge')}
+                                    </div>
+                                    <div className="flex items-center gap-4 mt-3 text-xs text-gray-500 justify-center">
+                                        <span className="flex items-center gap-1"><Clock size={14} /> {tShipping('delivery_time_badge')}</span>
+                                        <span className="flex items-center gap-1"><ShieldCheck size={14} /> {t('secure_buy')}</span>
+                                    </div>
+                                </div>
+                            )}
                         </div>
 
                         {product.technical_sheet && (
