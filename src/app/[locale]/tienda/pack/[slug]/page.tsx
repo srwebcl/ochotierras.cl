@@ -176,15 +176,15 @@ export default function PackPage({ params }: { params: Promise<{ slug: string, l
             <ShippingPromoBanner />
 
             {/* Back Button */}
-            <div className="container mx-auto px-4 py-8">
-                <Link href={`/${locale}/tienda`} className="inline-flex items-center text-gray-500 hover:text-brand-dark transition-colors">
+            <div className="container mx-auto px-4 pt-4 pb-1 md:pt-5 md:pb-2">
+                <Link href={`/${locale}/tienda`} className="inline-flex items-center text-gray-500 hover:text-brand-dark transition-colors text-sm">
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     {isEnglish ? 'Back to Store' : 'Volver a la Tienda'}
                 </Link>
             </div>
 
             {/* Hero Section */}
-            <Section className="py-8 md:py-16">
+            <Section className="py-4 md:py-8">
                 <div className="container mx-auto px-4">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
