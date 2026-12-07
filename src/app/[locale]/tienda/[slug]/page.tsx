@@ -220,7 +220,7 @@ export default function ProductPage() {
                         </div>
 
                         <div className="w-full md:w-auto md:max-w-md mb-8">
-                            <ShippingPromoBanner />
+                            <ShippingPromoBanner variant="dark" />
                         </div>
 
                         {product.technical_sheet && (
