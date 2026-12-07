@@ -3,9 +3,8 @@
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, Check, Truck, ShieldCheck, Download, Droplet, Thermometer, Grape, MapPin, Calendar, Award } from "lucide-react"
+import { ArrowLeft, Check, Truck, ShieldCheck, Clock, Download, Droplet, Thermometer, Grape, MapPin, Calendar, Award } from "lucide-react"
 import { AddToCartButton } from "@/components/AddToCartButton"
-import { ShippingPromoBanner } from "@/components/ShippingPromoBanner"
 import { useParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
@@ -48,6 +47,7 @@ interface Wine {
 
 export default function ProductPage() {
     const t = useTranslations('ProductDetail');
+    const tShipping = useTranslations('ShippingPromo');
     const locale = useLocale();
     const isEnglish = locale === 'en';
 
@@ -210,17 +210,16 @@ export default function ProductPage() {
                                 ) : (
                                     <div className="bg-white text-brand-dark p-6 rounded-xl shadow-2xl max-w-md">
                                         <AddToCartButton product={product} />
-                                        <div className="flex items-center gap-4 mt-4 text-xs text-gray-500 justify-center">
-                                            <span className="flex items-center gap-1"><Truck size={14} /> {t('shipping_chile')}</span>
+                                        <div className="flex items-center justify-center gap-2 bg-brand-gold/15 text-brand-dark text-xs font-bold rounded-lg py-2 px-3 mt-4">
+                                            <Truck size={14} className="text-brand-gold flex-shrink-0" /> {tShipping('free_shipping_badge')}
+                                        </div>
+                                        <div className="flex items-center gap-4 mt-3 text-xs text-gray-500 justify-center">
+                                            <span className="flex items-center gap-1"><Clock size={14} /> {tShipping('delivery_time_badge')}</span>
                                             <span className="flex items-center gap-1"><ShieldCheck size={14} /> {t('secure_buy')}</span>
                                         </div>
                                     </div>
                                 )}
                             </div>
-                        </div>
-
-                        <div className="w-full md:w-auto md:max-w-md mb-8">
-                            <ShippingPromoBanner variant="dark" />
                         </div>
 
                         {product.technical_sheet && (

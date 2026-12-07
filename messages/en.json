@@ -95,7 +95,9 @@
     },
     "ShippingPromo": {
         "free_shipping": "Take advantage now — free doorstep delivery, no extra cost",
-        "delivery_time": "Estimated delivery time: 3 to 5 business days approx."
+        "delivery_time": "Estimated delivery time: 3 to 5 business days approx.",
+        "free_shipping_badge": "Free doorstep delivery",
+        "delivery_time_badge": "Delivered in 3 to 5 business days"
     },
     "Cart": {
         "title": "Your Cart",

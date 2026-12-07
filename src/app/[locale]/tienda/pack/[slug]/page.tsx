@@ -7,10 +7,9 @@ import Link from "next/link"
 import { useCart } from "@/context/CartContext"
 import { Button } from "@/components/ui/button"
 import { Section } from "@/components/ui/Section"
-import { ShoppingCart, Check, Info, ArrowLeft } from "lucide-react"
+import { ShoppingCart, Check, Info, ArrowLeft, Truck, Clock } from "lucide-react"
 import { motion } from "framer-motion"
 import { PackBottleGrid } from "@/components/PackBottleGrid"
-import { ShippingPromoBanner } from "@/components/ShippingPromoBanner"
 import { sanitizeTastingNotes } from "@/lib/sanitize"
 
 interface PackItem {
@@ -241,8 +240,6 @@ export default function PackPage({ params }: { params: Promise<{ slug: string, l
                                 </ul>
                             </div>
 
-                            <ShippingPromoBanner />
-
                             {/* DESKTOP ACTION BAR */}
                             <div className="hidden md:flex flex-col md:flex-row items-center gap-6 pt-4 border-t border-gray-200">
                                 <div>
@@ -262,6 +259,15 @@ export default function PackPage({ params }: { params: Promise<{ slug: string, l
                                     <ShoppingCart className="w-6 h-6 mr-3" />
                                     {pack.stock > 0 ? (isEnglish ? 'Add to Cart' : 'Agregar al Carrito') : (isEnglish ? 'Out of Stock' : 'Agotado')}
                                 </Button>
+                            </div>
+
+                            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2 text-xs text-gray-500">
+                                <span className="flex items-center gap-1 font-bold text-brand-dark bg-brand-gold/15 rounded-lg px-3 py-1.5">
+                                    <Truck size={14} className="text-brand-gold flex-shrink-0" /> {isEnglish ? 'Free doorstep delivery' : 'Despacho gratis a domicilio'}
+                                </span>
+                                <span className="flex items-center gap-1">
+                                    <Clock size={14} className="flex-shrink-0" /> {isEnglish ? 'Delivered in 3 to 5 business days' : 'Entrega en 3 a 5 días hábiles'}
+                                </span>
                             </div>
                         </motion.div>
                     </div>
