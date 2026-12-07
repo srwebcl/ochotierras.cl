@@ -10,6 +10,7 @@ import { Section } from "@/components/ui/Section"
 import { ShoppingCart, Check, Info, ArrowLeft, Truck, Clock } from "lucide-react"
 import { motion } from "framer-motion"
 import { PackBottleGrid } from "@/components/PackBottleGrid"
+import { ShippingPromoBanner } from "@/components/ShippingPromoBanner"
 import { sanitizeTastingNotes } from "@/lib/sanitize"
 
 interface PackItem {
@@ -171,6 +172,8 @@ export default function PackPage({ params }: { params: Promise<{ slug: string, l
     return (
         <div className="bg-white min-h-screen pt-20">
             {/* El JSON-LD de este pack se renderiza en layout.tsx (servidor) */}
+            <ShippingPromoBanner />
+
             {/* Back Button */}
             <div className="container mx-auto px-4 py-8">
                 <Link href={`/${locale}/tienda`} className="inline-flex items-center text-gray-500 hover:text-brand-dark transition-colors">
@@ -261,12 +264,12 @@ export default function PackPage({ params }: { params: Promise<{ slug: string, l
                                 </Button>
                             </div>
 
-                            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2 text-xs text-gray-500">
-                                <span className="flex items-center gap-1 font-bold text-brand-dark bg-brand-gold/15 rounded-lg px-3 py-1.5">
-                                    <Truck size={14} className="text-brand-gold flex-shrink-0" /> {isEnglish ? 'Free doorstep delivery' : 'Despacho gratis a domicilio'}
+                            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1.5 pt-4 border-t border-gray-200 text-xs text-gray-500">
+                                <span className="flex items-center gap-1.5 font-semibold text-brand-dark">
+                                    <Truck size={14} className="text-brand-gold flex-shrink-0" /> {isEnglish ? 'Doorstep delivery at no extra cost' : 'Despacho a domicilio sin costo adicional'}
                                 </span>
                                 <span className="flex items-center gap-1">
-                                    <Clock size={14} className="flex-shrink-0" /> {isEnglish ? 'Delivered in 3 to 5 business days' : 'Entrega en 3 a 5 días hábiles'}
+                                    <Clock size={13} className="flex-shrink-0" /> {isEnglish ? 'Delivered in 3 to 5 business days' : 'Entrega en 3 a 5 días hábiles'}
                                 </span>
                             </div>
                         </motion.div>

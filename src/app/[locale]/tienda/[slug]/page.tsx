@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, Check, Truck, ShieldCheck, Clock, Download, Droplet, Thermometer, Grape, MapPin, Calendar, Award } from "lucide-react"
 import { AddToCartButton } from "@/components/AddToCartButton"
+import { ShippingPromoBanner } from "@/components/ShippingPromoBanner"
 import { useParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
@@ -121,7 +122,9 @@ export default function ProductPage() {
     }
 
     return (
-        <div className="bg-white min-h-screen">
+        <div className="bg-white min-h-screen pt-20">
+            <ShippingPromoBanner />
+
             {/* Hero & Main Info */}
             <div className="relative bg-brand-dark overflow-hidden">
                 {/* Dynamic Background */}
@@ -131,7 +134,7 @@ export default function ProductPage() {
                 />
 
                 {/* Breadcrumb - franja propia, no compite con el título ni empuja el contenido */}
-                <div className="container mx-auto px-4 relative z-10 pt-24 pb-2">
+                <div className="container mx-auto px-4 relative z-10 pt-6 pb-2">
                     <Link href="/tienda" className="inline-flex items-center gap-1.5 text-brand-gold/70 hover:text-brand-gold transition-colors text-xs uppercase tracking-widest font-bold">
                         <ArrowLeft size={13} /> {t('back_shop')}
                     </Link>
@@ -222,12 +225,12 @@ export default function ProductPage() {
                                             <AddToCartButton product={product} />
                                         </div>
                                     </div>
-                                    <div className="flex items-center justify-center gap-2 bg-brand-gold/15 text-brand-dark text-xs font-bold rounded-lg py-2 px-3 mt-4">
-                                        <Truck size={14} className="text-brand-gold flex-shrink-0" /> {tShipping('free_shipping_badge')}
-                                    </div>
-                                    <div className="flex items-center gap-4 mt-3 text-xs text-gray-500 justify-center">
-                                        <span className="flex items-center gap-1"><Clock size={14} /> {tShipping('delivery_time_badge')}</span>
-                                        <span className="flex items-center gap-1"><ShieldCheck size={14} /> {t('secure_buy')}</span>
+                                    <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1.5 mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
+                                        <span className="flex items-center gap-1.5 font-semibold text-brand-dark">
+                                            <Truck size={14} className="text-brand-gold flex-shrink-0" /> {tShipping('free_shipping_badge')}
+                                        </span>
+                                        <span className="flex items-center gap-1"><Clock size={13} className="flex-shrink-0" /> {tShipping('delivery_time_badge')}</span>
+                                        <span className="flex items-center gap-1"><ShieldCheck size={13} className="flex-shrink-0" /> {t('secure_buy')}</span>
                                     </div>
                                 </div>
                             )}
