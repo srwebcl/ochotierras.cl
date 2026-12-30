@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { MessageCircle, X, ShoppingBag, MapPin, MessageSquare, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useTranslations } from "next-intl"
+import { onlyDigits } from "@/lib/site-settings-api"
 
 export function SmartWhatsApp() {
     const t = useTranslations('SmartWhatsApp');
@@ -13,6 +14,19 @@ export function SmartWhatsApp() {
     const [isOpen, setIsOpen] = useState(false)
     const [hasInteracted, setHasInteracted] = useState(false)
     const [isVisible, setIsVisible] = useState(false)
+    const [whatsappNumber, setWhatsappNumber] = useState("56995422781")
+
+    // Trae el número vigente desde el panel (Canales de Atención > Teléfono / WhatsApp),
+    // conserva el fallback de arriba si la API falla o aún no responde.
+    useEffect(() => {
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://api.ochotierras.cl'}/api/site-settings`)
+            .then(res => res.json())
+            .then(data => {
+                const digits = onlyDigits(data?.phoneWhatsapp)
+                if (digits) setWhatsappNumber(digits)
+            })
+            .catch(err => console.error("Failed to fetch site settings:", err))
+    }, [])
 
     // Context Logic for "General Help" fallback
     const getContextMessage = () => {
@@ -44,8 +58,6 @@ export function SmartWhatsApp() {
         }, 5000)
         return () => clearTimeout(timer)
     }, [isOpen, hasInteracted])
-
-    const whatsappNumber = "56995422781"
 
     const openWhatsApp = (msg: string) => {
         // Push event to GTM
